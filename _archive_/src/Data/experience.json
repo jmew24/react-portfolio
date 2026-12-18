@@ -17,14 +17,14 @@
           "location": "Toronto, Ontario",
           "roles": [
             {
-              "title": "Production Operator 2",
-              "when": "March 2025-Present",
-              "description": "Operating production equipment for live broadcasts and studio productions."
-            },
-            {
               "title": "Technical Director",
               "when": "March 2024-Present",
               "description": "Technical direction for Sportsnet Central broadcasts, utilizing Ross Switcher and other control room equipment."
+            },
+            {
+              "title": "Production Operator 2",
+              "when": "March 2025-Present",
+              "description": "Operating production equipment for live broadcasts and studio productions."
             },
             {
               "title": "Playback Operator",

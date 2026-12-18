@@ -1,174 +1,97 @@
-/* App.css - Global Styles */
+@font-face {
+	font-family: "Libre Baskerville";
+	src: url("./fonts/librebaskerville-regular.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
 
-/* General Styles */
-body {
-  background: #0f0f0f;
+:root {
+	color-scheme: dark;
+	--bg: #070b12;
+	--ink: #7eb6ff;
+	--muted: #3d6fad;
+	--line: rgba(126, 182, 255, 0.55);
+	--frame: rgba(126, 182, 255, 0.16);
 }
 
 html,
+body,
 #root {
-  background: #0f0f0f;
-  min-height: 100%;
+	height: 100%;
+	margin: 0;
 }
 
-section {
-  background: #1a1a1a;
+body {
+	background: var(--bg);
+	color: var(--ink);
 }
 
-/* Global Link Styles */
-a {
-  color: #11ABB0;
-  font-weight: 500;
+.page {
+	position: relative;
+	min-height: 100%;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	background: var(--bg);
 }
 
-a:hover {
-  color: #FFFFFF;
+.page::before {
+	content: "";
+	position: absolute;
+	inset: 1.1rem;
+	border: 1px solid var(--frame);
+	pointer-events: none;
 }
 
-/* Global Animation Keyframes */
-@-moz-keyframes photoshop {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 60%;
-  }
+.page::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.22;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
-@-moz-keyframes illustrator {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 55%;
-  }
+.mark {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+	font-family: "Libre Baskerville", "Iowan Old Style", Palatino, serif;
+	font-size: clamp(2.75rem, 7vw, 5.25rem);
+	font-weight: 400;
+	letter-spacing: -0.035em;
+	line-height: 1;
+	animation: rise 800ms ease both;
 }
 
-@-moz-keyframes wordpress {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 50%;
-  }
+.mark::after {
+	content: "";
+	display: block;
+	width: 2.25rem;
+	height: 1px;
+	margin: 1.35rem auto 0;
+	background: var(--line);
 }
 
-@-moz-keyframes css {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 90%;
-  }
+.tld {
+	color: var(--muted);
 }
 
-@-moz-keyframes html5 {
-  0% {
-    width: 0px;
-  }
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
 
-  100% {
-    width: 80%;
-  }
+	to {
+		opacity: 1;
+		transform: none;
+	}
 }
 
-@-moz-keyframes jquery {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 50%;
-  }
-}
-
-@-webkit-keyframes photoshop {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 60%;
-  }
-}
-
-@-webkit-keyframes illustrator {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 55%;
-  }
-}
-
-@-webkit-keyframes wordpress {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 50%;
-  }
-}
-
-@-webkit-keyframes css {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 90%;
-  }
-}
-
-@-webkit-keyframes html5 {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 80%;
-  }
-}
-
-@-webkit-keyframes jquery {
-  0% {
-    width: 0px;
-  }
-
-  100% {
-    width: 50%;
-  }
-}
-
-/* Global Date Styles */
-.date {
-  color: #B0C4DE;
-  font-style: italic;
-}
-
-/* Global Section Styles */
-.section-title {
-  font: 18px/24px 'opensans-bold', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #fff;
-}
-
-/* Global Media Queries */
-@media only screen and (max-width: 767px) {
-  section {
-    padding: 1.5em 0;
-  }
-}
-
-@media only screen and (max-width: 480px) {
-  section {
-    padding: 1em 0;
-  }
+@media (max-width: 640px) {
+	.page::before {
+		inset: 0.7rem;
+	}
 }
